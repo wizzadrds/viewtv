@@ -61,3 +61,7 @@ Se a?adi? retirement_qbit_transaction_gate_0056.py. El gate de transacci?n exige
 ## Integridad del backup previa a Apply
 
 Se a?adi? retirement_qbit_backup_integrity_0056.py y scripts/viewtv_qbit_backup_integrity_0056.ps1. El gate exige presencia y coincidencia SHA-256 tanto de firewall-before.wfw como de qbit-firewall-inventory.json. Verificaci?n real en Windows: ambos ficheros OK y BACKUP_INTEGRITY_OK=True. Suite 0056 completa: 58 passed. No se modific? firewall ni qBittorrent.
+
+## Attestation final de readiness 0056
+
+Se a?adi? retirement_qbit_readiness_attestation_0056.py. La decisi?n final combina seis condiciones: preflight READY, live drift limpio, integridad de backup v?lida, comandos exactos, rollback preparado y transaction gate preparado. Con el estado validado actual se obtuvo READINESS_READY=True y una attestation SHA-256 reproducible guardada en docs/qbit-readiness-attestation-0056-20261221.json. Suite completa 0056: 67 passed. Este cierre certifica preparaci?n t?cnica, no autorizaci?n para mutar el firewall.

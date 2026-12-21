@@ -1,0 +1,11 @@
+{
+  "readiness": {
+    "preflight_ready": true,
+    "live_drift_clean": true,
+    "backup_integrity_ok": true,
+    "exact_commands_ok": true,
+    "rollback_ready": true,
+    "transaction_gate_ready": true
+  },
+  "attestation_sha256": "68ebc657ec9a0841259379a634d092d7cb161197d281cb893fa7b6388c5a14cf"
+}
