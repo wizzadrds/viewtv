@@ -15,3 +15,5 @@ Regresi?n completa: 2262 passed, 2 warnings, 79.41s, exit 0.
 Transporte experimental: 69 pruebas Python; 12 comprobaciones Windows (firma, interoperabilidad, receptor y guardas de plazo). Sin listener, sin servicio nuevo, sin prueba efectiva de timeout. Regresi?n global anterior 2262/2262.
 
 Prueba reproducible C# de timeout sint?tico: flujo en memoria compatible con ReadTimeout, espera de 50 ms y IOException; rechazo confirmado. No prueba socket real. Total comprobaciones Windows: 13.
+
+Cliente Python offline build_frame: valida comando y clave, firma y encapsula. Cuatro pruebas nuevas, 73/73 en Docker sin red. Sin transporte real ni gesti?n de claves de producci?n.
