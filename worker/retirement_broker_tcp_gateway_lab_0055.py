@@ -1,35 +1,33 @@
 from __future__ import annotations
 
+import hashlib
+import hmac
 import sqlite3
 
 from worker.retirement_broker_tcp_transport_lab_0055 import recv_packet
 from worker.retirement_broker_session_auth_lab_0055 import authenticate_session
-import hashlib
-import hmac
 from worker.retirement_broker_frame_lab_0055 import decode
+from worker.retirement_broker_wire_lab_0055 import decode_wire
 
 
 def receive_authenticated_command(
     sock,
     conn: sqlite3.Connection,
     *,
-    client_id: str,
-    issued_at: int,
-    counter: int,
-    signature: bytes,
     session_key: bytes,
     frame_key: bytes,
     now: int,
     timeout: float = 5.0,
 ):
     packet = recv_packet(sock, timeout)
+    wire = decode_wire(packet.payload)
     session = authenticate_session(
         conn,
-        client_id=client_id,
-        issued_at=issued_at,
-        counter=counter,
-        payload=packet.payload,
-        signature=signature,
+        client_id=wire.client_id,
+        issued_at=wire.issued_at,
+        counter=wire.counter,
+        payload=wire.frame,
+        signature=wire.signature,
         key=session_key,
         now=now,
     )
