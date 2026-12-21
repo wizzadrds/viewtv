@@ -43,3 +43,7 @@ ViewtvCancelable0055 posee el Stream, verifica en una tarea y solicita Dispose a
 ### Cancelacion de lectura bloqueada
 
 Se a?adieron dos pruebas nativas en Windows para ViewtvCancelable0055. Un Stream bloqueado controlado fue liberado por Dispose tras agotar 200 ms y termin? en 206 ms. Un NamedPipeServerStream real, conectado a un cliente que no enviaba datos, fue interrumpido al agotar 250 ms y termin? en 253 ms; el cliente ya no pudo escribir despues del cierre. Esto valida el mecanismo para pipes locales de Windows en el laboratorio. Sigue sin autorizar despliegue: falta integrar autenticacion/ACL del cliente Docker y demostrar recuperaci?n repetida en un proceso persistente.
+
+### Recuperacion persistente tras timeouts
+
+Prueba nativa Windows: cinco NamedPipeServerStream consecutivos con clientes conectados que no enviaban datos agotaron 150 ms y fueron cerrados por ViewtvCancelable0055. Sin reiniciar el proceso de prueba, una sexta conexion recibio un frame START autentico generado desde Docker y fue verificada correctamente. Resultado: PERSISTENT_RECOVERY_PASS=5_TIMEOUTS_PLUS_VALID. Esto demuestra recuperacion repetida del mecanismo de lectura/cierre en el laboratorio; aun no demuestra identidad/ACL del cliente Docker ni despliegue del servicio.
