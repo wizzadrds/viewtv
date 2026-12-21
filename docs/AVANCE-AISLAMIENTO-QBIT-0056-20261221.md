@@ -29,3 +29,7 @@ No se modificaron firewall, listeners, credenciales ni qBittorrent. Este bloque 
 ## Objetivo 0056 validado en laboratorio
 
 Se a?adi? retirement_qbit_isolation_target_0056.py con un objetivo expl?cito: WebUI en 8080 para la ruta existente de ViewTV, BitTorrent 26338 preservado, perfil Private ?nicamente, acceso TCP 8080 limitado al scope DockerDesktop y reglas TCP/UDP 26338 separadas. El validador rechaza perfil Public, WebUI remoto Any, p?rdida de UDP 26338 y cambio de ruta ViewTV. Pruebas: 5 passed. Esto es dise?o validado, no cambio aplicado.
+
+## Plan reversible 0056
+
+Se a?adi? retirement_qbit_isolation_plan_0056.py. El plan exige snapshot previo compatible y ordena 11 pasos reversibles: backup completo de firewall, inventario de listeners, creaci?n de reglas expl?citas 8080/26338, validaci?n de ViewTV y BitTorrent antes de deshabilitar reglas amplias, nueva validaci?n posterior, comprobaci?n de ausencia de Allow Public y rollback al backup si falla cualquier check. El plan bloquea cambios inesperados de puerto/ruta/estado previo. Pruebas: 5 passed. No se ha aplicado el plan real.
