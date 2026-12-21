@@ -49,3 +49,7 @@ Se a?adi? un generador/validador de comandos firewall exactos y el script script
 ## Gate final previo a aplicaci?n real
 
 Se a?adi? retirement_qbit_final_gate_0056.py. El gate final exige simult?neamente preflight READY, conjunto exacto de comandos, rollback preparado, backup presente y ausencia de drift. Solo entonces emite un token determinista SHA-256 del estado validado. El script PowerShell sigue sin poder mutar: sin token rechaza Apply y con token tambi?n rechaza Apply de forma intencionada; la presencia de token no basta todav?a para modificar firewall. Pruebas del gate: 8 passed.
+
+## Verificaci?n live de drift 0056
+
+Se a?adi? retirement_qbit_live_drift_0056.py y un snapshot sanitizado del estado real. La verificaci?n live comprueba proceso qBittorrent, listener WebUI 8080, listener BitTorrent 26338, recuento exacto de cuatro reglas inbound Allow asociadas a qBittorrent y presencia del backup esperado. Estado real observado: LIVE_DRIFT_CLEAN=True, BLOCKERS=NONE. Suite 0056 completa: 44 passed. No se modific? firewall ni qBittorrent.

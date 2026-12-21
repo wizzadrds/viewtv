@@ -1,0 +1,7 @@
+{
+  "qbit_running": true,
+  "webui_8080_listening": true,
+  "bittorrent_26338_listening": true,
+  "broad_rule_count": 4,
+  "expected_backup_present": true
+}
