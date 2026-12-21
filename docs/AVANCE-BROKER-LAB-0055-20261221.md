@@ -1,0 +1,15 @@
+# Avance 0055 ? 2026-12-21
+
+Estado: laboratorio, no desplegado. 43 pruebas dirigidas superadas.
+El protocolo autentica sobres START/STOP, registra identificadores y hashes antes de ejecutar con MockTransport, conserva resultados inciertos y bloquea repetici?n por hash. Se verificaron cierres abruptos de procesos y dos admisiones concurrentes.
+La admisi?n START integrada consulta custodia e intenci?n 0046 en la misma transacci?n.
+Limitaciones: m?dulos experimentales alternativos sin custodia obligatoria; falta protecci?n durante ejecuci?n, reconciliaci?n, integraci?n STOP con 0038, servicio Windows y aislamiento de accesos alternativos. No hay autorizaci?n de borrado f?sico.
+No se modificaron torrents, firewall ni producci?n. No se debe desplegar este prototipo.
+
+Actualizaci?n: 58 pruebas dirigidas superadas; regresi?n anterior 2244 pruebas, dos advertencias. Puente STOP 0038 y gateway compartido incorporados. Persistencia FULL expl?cita en conexiones del gateway y puente. Sin liberaci?n de custodia, sin transporte real, sin despliegue.
+
+Cierre de laboratorio parcial: 61 pruebas dirigidas. Observaci?n fresca de STOP y recuperaci?n de respuesta incierta sin reenv?o. La liberaci?n queda expresamente bloqueada hasta disponer de autoridad exclusiva real y pol?tica de reconciliaci?n aprobada. El servicio Windows 0052 sigue siendo HEALTH ?nicamente.
+
+Regresi?n completa: 2262 passed, 2 warnings, 79.41s, exit 0.
+
+Transporte experimental: 69 pruebas Python; 12 comprobaciones Windows (firma, interoperabilidad, receptor y guardas de plazo). Sin listener, sin servicio nuevo, sin prueba efectiva de timeout. Regresi?n global anterior 2262/2262.
