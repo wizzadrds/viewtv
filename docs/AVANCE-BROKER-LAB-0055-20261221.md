@@ -79,3 +79,7 @@ Se a?adieron pruebas de borde para retirement_broker_wire_lab_0055.py: tama?os m
 ### Anti-replay persistente entre reinicios de proceso
 
 Se a?adi? test_retirement_broker_session_restart_lab_0055.py usando una base SQLite en disco y procesos Python separados. El primer proceso acepta counter=1. Un segundo proceso, tras reabrir la misma base, rechaza counter=1 como replay. En una base nueva de prueba equivalente, un segundo proceso acepta counter=2 despues de que el primero aceptara counter=1. Resultado espec?fico: 2 passed. Suite dirigida completa 0055: 103 passed. Esto demuestra que el anti-replay no depende de memoria del proceso.
+
+### Autoridad durable de sesion endurecida
+
+Se reforzo retirement_broker_session_auth_lab_0055.py para exigir PRAGMA synchronous=FULL y verificarlo antes de aceptar estado de sesion. Tambien valida el esquema exacto de broker_client_sessions_0055 mediante PRAGMA table_info y rechaza conexiones que ya esten dentro de una transaccion ajena. Pruebas nuevas: restauracion/verificacion de synchronous FULL, rechazo de esquema existente con columna inesperada y rechazo de transaccion externa abierta. Pruebas dirigidas de sesion: 9 passed. Suite dirigida completa 0055: 106 passed.

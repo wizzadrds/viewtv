@@ -9,6 +9,11 @@ from dataclasses import dataclass
 DOMAIN = b"VIEWTV-0055-SESSION-AUTH\x00"
 CLIENT_ID = "viewtv-docker"
 MAX_SKEW_SECONDS = 30
+_EXPECTED_COLUMNS = [
+    ("client_id", "TEXT", 1, None, 1),
+    ("last_counter", "INTEGER", 1, None, 0),
+    ("last_issued_at", "INTEGER", 1, None, 0),
+]
 
 
 @dataclass(frozen=True)
@@ -39,6 +44,28 @@ def sign(client_id: str, issued_at: int, counter: int, payload: bytes, key: byte
     return hmac.digest(key, msg, hashlib.sha256)
 
 
+def _prepare_authority(conn: sqlite3.Connection) -> None:
+    if conn.in_transaction:
+        raise RuntimeError("transaction")
+    conn.execute("PRAGMA synchronous=FULL")
+    synchronous = conn.execute("PRAGMA synchronous").fetchone()
+    if synchronous != (2,):
+        raise RuntimeError("synchronous")
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS broker_client_sessions_0055 (
+            client_id TEXT PRIMARY KEY NOT NULL,
+            last_counter INTEGER NOT NULL,
+            last_issued_at INTEGER NOT NULL
+        )
+        """
+    )
+    info = conn.execute("PRAGMA table_info(broker_client_sessions_0055)").fetchall()
+    actual = [(row[1], row[2].upper(), row[3], row[4], row[5]) for row in info]
+    if actual != _EXPECTED_COLUMNS:
+        raise RuntimeError("schema")
+
+
 def authenticate_session(
     conn: sqlite3.Connection,
     *,
@@ -61,15 +88,7 @@ def authenticate_session(
     if not hmac.compare_digest(expected, signature):
         raise PermissionError("signature")
 
-    conn.execute(
-        """
-        CREATE TABLE IF NOT EXISTS broker_client_sessions_0055 (
-            client_id TEXT PRIMARY KEY NOT NULL,
-            last_counter INTEGER NOT NULL,
-            last_issued_at INTEGER NOT NULL
-        )
-        """
-    )
+    _prepare_authority(conn)
     conn.execute("BEGIN IMMEDIATE")
     try:
         row = conn.execute(
