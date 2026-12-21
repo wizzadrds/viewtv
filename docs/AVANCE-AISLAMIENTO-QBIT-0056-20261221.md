@@ -57,3 +57,7 @@ Se a?adi? retirement_qbit_live_drift_0056.py y un snapshot sanitizado del estado
 ## Transaction gate y manifest del backup
 
 Se a?adi? retirement_qbit_transaction_gate_0056.py. El gate de transacci?n exige seis postcondiciones para commit: reglas nuevas creadas, ViewTV mantiene acceso a 8080, BitTorrent 26338 TCP y UDP siguen operativos, no queda Allow Public asociado a qBittorrent y las reglas amplias antiguas quedan deshabilitadas. Cualquier fallo fuerza rollback. Tambi?n se a?adi? un manifest sanitizado con los SHA-256 actuales de firewall-before.wfw y qbit-firewall-inventory.json; no contiene credenciales.
+
+## Integridad del backup previa a Apply
+
+Se a?adi? retirement_qbit_backup_integrity_0056.py y scripts/viewtv_qbit_backup_integrity_0056.ps1. El gate exige presencia y coincidencia SHA-256 tanto de firewall-before.wfw como de qbit-firewall-inventory.json. Verificaci?n real en Windows: ambos ficheros OK y BACKUP_INTEGRITY_OK=True. Suite 0056 completa: 58 passed. No se modific? firewall ni qBittorrent.
