@@ -53,3 +53,7 @@ Se a?adi? retirement_qbit_final_gate_0056.py. El gate final exige simult?neament
 ## Verificaci?n live de drift 0056
 
 Se a?adi? retirement_qbit_live_drift_0056.py y un snapshot sanitizado del estado real. La verificaci?n live comprueba proceso qBittorrent, listener WebUI 8080, listener BitTorrent 26338, recuento exacto de cuatro reglas inbound Allow asociadas a qBittorrent y presencia del backup esperado. Estado real observado: LIVE_DRIFT_CLEAN=True, BLOCKERS=NONE. Suite 0056 completa: 44 passed. No se modific? firewall ni qBittorrent.
+
+## Transaction gate y manifest del backup
+
+Se a?adi? retirement_qbit_transaction_gate_0056.py. El gate de transacci?n exige seis postcondiciones para commit: reglas nuevas creadas, ViewTV mantiene acceso a 8080, BitTorrent 26338 TCP y UDP siguen operativos, no queda Allow Public asociado a qBittorrent y las reglas amplias antiguas quedan deshabilitadas. Cualquier fallo fuerza rollback. Tambi?n se a?adi? un manifest sanitizado con los SHA-256 actuales de firewall-before.wfw y qbit-firewall-inventory.json; no contiene credenciales.
