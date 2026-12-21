@@ -15,3 +15,7 @@ El gate 0058 exige inventario exacto, reinicio de consumidores tras rotar, revoc
 ## Attestation de readiness 0058
 
 Se a?adi? retirement_secret_rotation_readiness_0058.py y docs/secret-rotation-readiness-0058-20261221.json. La decisi?n integrada exige inventario exacto, source map v?lido, secuencia v?lida, matriz de rollback v?lida, gate de autorizaci?n expl?cita presente y ausencia de valores secretos en artefactos. Estado actual: ROTATION_READINESS_READY=True. Suite completa 0058: 40 passed. Esto certifica preparaci?n t?cnica, no autoriza ni ejecuta la rotaci?n real.
+
+## Cierre t?cnico 0058
+
+Suite backend completa ejecutada tras todos los gates: 2446 passed, 2 warnings en 106.80 s. Los warnings son deprecaciones de Starlette/FastAPI y no fallos funcionales. El ?rbol de trabajo conten?a un cambio local previo en frontend/app/release.json; se excluy? expresamente y no forma parte del cierre 0058. El bloque 0058 queda t?cnicamente READY, sin haber rotado credenciales reales.
