@@ -17,3 +17,5 @@ Transporte experimental: 69 pruebas Python; 12 comprobaciones Windows (firma, in
 Prueba reproducible C# de timeout sint?tico: flujo en memoria compatible con ReadTimeout, espera de 50 ms y IOException; rechazo confirmado. No prueba socket real. Total comprobaciones Windows: 13.
 
 Cliente Python offline build_frame: valida comando y clave, firma y encapsula. Cuatro pruebas nuevas, 73/73 en Docker sin red. Sin transporte real ni gesti?n de claves de producci?n.
+
+Integraci?n experimental por stdout/base64 Docker a Windows: scripts de vectores y receptor guardados. Ejecuci?n PS1 bloqueada por pol?tica de ejecuci?n Windows (PSSecurityException). No se cambi? la pol?tica; prueba pendiente, no equivale a transporte permanente.
