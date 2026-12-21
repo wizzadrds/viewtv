@@ -1,0 +1,11 @@
+{
+  "qbit_pid_present": true,
+  "webui_8080_global": true,
+  "bittorrent_26338_present": true,
+  "viewtv_routes": [
+    "http://host.docker.internal:8080",
+    "http://host.docker.internal:8080"
+  ],
+  "broad_rule_count": 4,
+  "backup_present": true
+}

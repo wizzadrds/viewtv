@@ -33,3 +33,7 @@ Se a?adi? retirement_qbit_isolation_target_0056.py con un objetivo expl?cito: We
 ## Plan reversible 0056
 
 Se a?adi? retirement_qbit_isolation_plan_0056.py. El plan exige snapshot previo compatible y ordena 11 pasos reversibles: backup completo de firewall, inventario de listeners, creaci?n de reglas expl?citas 8080/26338, validaci?n de ViewTV y BitTorrent antes de deshabilitar reglas amplias, nueva validaci?n posterior, comprobaci?n de ausencia de Allow Public y rollback al backup si falla cualquier check. El plan bloquea cambios inesperados de puerto/ruta/estado previo. Pruebas: 5 passed. No se ha aplicado el plan real.
+
+## Preflight read-only 0056
+
+Se a?adi? retirement_qbit_isolation_preflight_0056.py y un snapshot sanitizado del inventario real. El preflight exige: proceso qBittorrent presente, WebUI 8080 en estado global esperado antes de migrar, listener BitTorrent 26338 presente, dos consumidores ViewTV apuntando a host.docker.internal:8080, cuatro reglas amplias actuales y backup de firewall presente. Con el snapshot real actual: READY_TO_APPLY=True, BLOCKERS=NONE. Esto significa que el estado previo coincide con el plan reversible; no significa autorizaci?n para aplicar cambios. Suite 0056 completa: 23 passed.
