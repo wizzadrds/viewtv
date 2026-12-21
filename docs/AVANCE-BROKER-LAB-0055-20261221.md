@@ -91,3 +91,7 @@ El gateway TCP autenticado ya no entrega bytes crudos tras validar HMAC. Ahora p
 ### Dispatch autorizado sobre gateway de custodia existente
 
 Se a?adi? retirement_broker_authorized_dispatch_lab_0055.py. El adaptador solo acepta AuthorizedCommand y una clave interna de 32 bytes, reconstruye un envelope canonico y lo pasa por retirement_broker_gateway_lab_0055.submit; no ejecuta qBittorrent directamente. Pruebas: STOP autenticado sin custodia exacta queda bloqueado sin POST, STOP autenticado con custodia registrada usa el bridge existente y conserva extras/descarga ajena, rechazo de objeto no AuthorizedCommand y rechazo de clave interna invalida. Pruebas especificas: 4 passed. Suite dirigida completa 0055: 114 passed.
+
+### START autorizado mantiene fences y custodia
+
+Se a?adieron pruebas sobre retirement_broker_authorized_dispatch_lab_0055 para START. Un START autenticado contra un hash ya custodiado queda bloqueado sin POST. Un START permitido crea/usa el intent durable 0046, hace un unico POST ficticio y deja el intent confirmada; un segundo START del mismo hash con otro request_id queda bloqueado y no genera un segundo POST. Pruebas nuevas: 2 passed. Suite dirigida completa 0055: 116 passed.
