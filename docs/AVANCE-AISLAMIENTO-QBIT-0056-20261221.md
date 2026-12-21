@@ -41,3 +41,7 @@ Se a?adi? retirement_qbit_isolation_preflight_0056.py y un snapshot sanitizado d
 ## Medici?n real de origen Docker Desktop
 
 Se levant? un listener TCP ef?mero en Windows sobre 45959 y se conectaron viewtv-api-1 y viewtv-worker-1 a host.docker.internal. Windows observ? ambas conexiones con RemoteEndPoint=127.0.0.1, con puertos ef?meros distintos. El listener termin? tras dos conexiones y qued? cerrado. Por tanto, el objetivo 0056 se corrige: el Allow de 8080/TCP debe limitarse a scope Loopback, no al rango bridge 172.18.0.0/16 ni a una etiqueta gen?rica DockerDesktop. No se modific? firewall ni qBittorrent.
+
+## Paquete de despliegue dry-run 0056
+
+Se a?adi? un generador/validador de comandos firewall exactos y el script scripts/viewtv_qbit_firewall_0056.ps1. El conjunto permitido queda fijado a tres reglas: TCP 8080 Private con RemoteAddress 127.0.0.1, TCP 26338 Private Any y UDP 26338 Private Any. Cualquier variante del conjunto exacto falla el validador. El script solo ejecuta dry-run; el switch Apply termina con error intencionado hasta autorizaci?n expl?cita. Dry-run real ejecutado en Windows: tres comandos esperados impresos, cero cambios aplicados. Suite 0056 ampliada: 29 passed.
