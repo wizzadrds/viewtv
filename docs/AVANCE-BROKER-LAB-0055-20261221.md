@@ -83,3 +83,7 @@ Se a?adi? test_retirement_broker_session_restart_lab_0055.py usando una base SQL
 ### Autoridad durable de sesion endurecida
 
 Se reforzo retirement_broker_session_auth_lab_0055.py para exigir PRAGMA synchronous=FULL y verificarlo antes de aceptar estado de sesion. Tambien valida el esquema exacto de broker_client_sessions_0055 mediante PRAGMA table_info y rechaza conexiones que ya esten dentro de una transaccion ajena. Pruebas nuevas: restauracion/verificacion de synchronous FULL, rechazo de esquema existente con columna inesperada y rechazo de transaccion externa abierta. Pruebas dirigidas de sesion: 9 passed. Suite dirigida completa 0055: 106 passed.
+
+### Frontera de autorizacion del gateway TCP
+
+El gateway TCP autenticado ya no entrega bytes crudos tras validar HMAC. Ahora parsea el envelope 0055 y devuelve un AuthorizedCommand inmutable con operation, target normalizado y request_id. Solo START/STOP con hash 40/64 hex y request_id de 32 hex pueden cruzar esta frontera. Pruebas nuevas: comando valido normalizado, operacion desconocida, campo extra y request_id invalido, todos despues de autenticar correctamente la sesion y el frame. Pruebas gateway/autorizacion: 8 passed. Suite dirigida completa 0055: 110 passed.

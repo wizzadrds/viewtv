@@ -5,7 +5,7 @@ import pytest
 from worker.retirement_broker_client_lab_0055 import build_frame
 from worker.retirement_broker_session_auth_lab_0055 import CLIENT_ID, sign
 from worker.retirement_broker_tcp_transport_lab_0055 import send_packet
-from worker.retirement_broker_tcp_gateway_lab_0055 import receive_authenticated_command
+from worker.retirement_broker_tcp_gateway_lab_0055 import receive_authenticated_command, AuthorizedCommand
 from worker.retirement_broker_wire_lab_0055 import encode_wire
 
 
@@ -26,14 +26,14 @@ def run_once(conn, payload, *, now=1000, session_key=b"s"*32, frame_key=b"k"*32)
 
 def test_end_to_end_authenticated_wire():
     raw=b'{"operation":"START","request_id":"11111111111111111111111111111111","hash":"0123456789abcdef0123456789abcdef01234567"}'
-    assert run_once(sqlite3.connect(":memory:"),packet(raw))==raw
+    assert run_once(sqlite3.connect(":memory:"),packet(raw))==AuthorizedCommand("START","0123456789abcdef0123456789abcdef01234567","11111111111111111111111111111111")
 
 
 def test_replay_blocked_from_wire():
     raw=b'{"operation":"STOP","request_id":"22222222222222222222222222222222","hash":"0123456789abcdef0123456789abcdef01234567"}'
     conn=sqlite3.connect(":memory:")
     p=packet(raw)
-    assert run_once(conn,p)==raw
+    assert run_once(conn,p)==AuthorizedCommand("STOP","0123456789abcdef0123456789abcdef01234567","22222222222222222222222222222222")
     with pytest.raises(PermissionError,match="replay"):
         run_once(conn,p)
 
