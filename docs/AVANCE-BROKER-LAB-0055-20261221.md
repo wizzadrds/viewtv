@@ -19,3 +19,7 @@ Prueba reproducible C# de timeout sint?tico: flujo en memoria compatible con Rea
 Cliente Python offline build_frame: valida comando y clave, firma y encapsula. Cuatro pruebas nuevas, 73/73 en Docker sin red. Sin transporte real ni gesti?n de claves de producci?n.
 
 Integraci?n experimental por stdout/base64 Docker a Windows: scripts de vectores y receptor guardados. Ejecuci?n PS1 bloqueada por pol?tica de ejecuci?n Windows (PSSecurityException). No se cambi? la pol?tica; prueba pendiente, no equivale a transporte permanente.
+
+### Prueba nativa Docker-Windows
+
+RemoteSigned no permite ejecutar el PS1 sin firma desde la ruta UNC de WSL. Se incorpora scripts/viewtv_broker_stream_console_0055.cs, compilado con csc.exe de .NET Framework en Windows. Docker sin red genero dos vectores START/STOP de laboratorio y el receptor nativo devolvio DOCKER_WINDOWS_STREAM_PASS=2, EXIT=0. Clave sintetica, transporte stdout/base64, sin cambios de politica, firewall, servicios ni torrents. El ejecutable temporal no se versiona. No demuestra custodia real ni transporte de produccion.
