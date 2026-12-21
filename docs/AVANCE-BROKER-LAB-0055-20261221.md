@@ -55,3 +55,7 @@ Inventario read-only: Docker Desktop reporta OSType=linux y el contenedor Linux 
 ### Sesion autenticada con caducidad y contador durable
 
 Se a?adi? retirement_broker_session_auth_lab_0055.py para complementar el nonce por mensaje con estado monotono persistente por cliente: HMAC con dominio propio, timestamp emitido, tolerancia maxima de 30 s y contador estrictamente creciente almacenado en SQLite. El contador sobrevive al cierre y reapertura de la base; se rechazan contador repetido, timestamp caducado, timestamp anterior al ultimo aceptado y payload modificado. Pruebas conjuntas de autenticacion: 8 passed. Suite dirigida completa 0055: 81 passed. Sigue siendo laboratorio: no hay clave de produccion, no hay listener nuevo y no se ha modificado firewall ni servicio 0052.
+
+### Transporte TCP acotado sin listener real
+
+Se a?adi? retirement_broker_tcp_transport_lab_0055.py con framing de 4 bytes big-endian, payload maximo de 1024 bytes, timeout maximo de 5 s, recv_exact acotado y restauracion del timeout previo. Pruebas sobre socketpair sin red externa: round-trip, rechazo de oversize antes de enviar, longitud declarada excesiva, cuerpo truncado, timeout sin datos, timeout con cabecera parcial y recuperacion en una conexion nueva tras una conexion invalida. Resultado especifico: 7 passed. Suite dirigida completa 0055: 88 passed. No se abri? ningun listener real ni se modifico firewall. La prueba host.docker.internal queda pendiente de autorizacion expresa para abrir un listener efimero en Windows.
