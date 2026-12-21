@@ -37,3 +37,7 @@ Se a?adi? retirement_qbit_isolation_plan_0056.py. El plan exige snapshot previo 
 ## Preflight read-only 0056
 
 Se a?adi? retirement_qbit_isolation_preflight_0056.py y un snapshot sanitizado del inventario real. El preflight exige: proceso qBittorrent presente, WebUI 8080 en estado global esperado antes de migrar, listener BitTorrent 26338 presente, dos consumidores ViewTV apuntando a host.docker.internal:8080, cuatro reglas amplias actuales y backup de firewall presente. Con el snapshot real actual: READY_TO_APPLY=True, BLOCKERS=NONE. Esto significa que el estado previo coincide con el plan reversible; no significa autorizaci?n para aplicar cambios. Suite 0056 completa: 23 passed.
+
+## Medici?n real de origen Docker Desktop
+
+Se levant? un listener TCP ef?mero en Windows sobre 45959 y se conectaron viewtv-api-1 y viewtv-worker-1 a host.docker.internal. Windows observ? ambas conexiones con RemoteEndPoint=127.0.0.1, con puertos ef?meros distintos. El listener termin? tras dos conexiones y qued? cerrado. Por tanto, el objetivo 0056 se corrige: el Allow de 8080/TCP debe limitarse a scope Loopback, no al rango bridge 172.18.0.0/16 ni a una etiqueta gen?rica DockerDesktop. No se modific? firewall ni qBittorrent.

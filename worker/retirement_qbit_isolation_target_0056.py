@@ -31,7 +31,7 @@ def validate_target(target: IsolationTarget0056) -> None:
         raise ValueError("webui_bind")
 
     expected = {
-        ("TCP", 8080, "Private", "DockerDesktop"),
+        ("TCP", 8080, "Private", "Loopback"),
         ("TCP", 26338, "Private", "Any"),
         ("UDP", 26338, "Private", "Any"),
     }
@@ -46,7 +46,7 @@ def recommended_target() -> IsolationTarget0056:
         webui_port=8080,
         bittorrent_port=26338,
         firewall_rules=(
-            FirewallRule0056("TCP", 8080, "Private", "DockerDesktop"),
+            FirewallRule0056("TCP", 8080, "Private", "Loopback"),
             FirewallRule0056("TCP", 26338, "Private", "Any"),
             FirewallRule0056("UDP", 26338, "Private", "Any"),
         ),
