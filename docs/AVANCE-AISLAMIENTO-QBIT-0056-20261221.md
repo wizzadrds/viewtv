@@ -25,3 +25,7 @@ Pruebas: 5 passed.
 ## Estado
 
 No se modificaron firewall, listeners, credenciales ni qBittorrent. Este bloque solo define y prueba las condiciones m?nimas de un aislamiento seguro.
+
+## Objetivo 0056 validado en laboratorio
+
+Se a?adi? retirement_qbit_isolation_target_0056.py con un objetivo expl?cito: WebUI en 8080 para la ruta existente de ViewTV, BitTorrent 26338 preservado, perfil Private ?nicamente, acceso TCP 8080 limitado al scope DockerDesktop y reglas TCP/UDP 26338 separadas. El validador rechaza perfil Public, WebUI remoto Any, p?rdida de UDP 26338 y cambio de ruta ViewTV. Pruebas: 5 passed. Esto es dise?o validado, no cambio aplicado.
