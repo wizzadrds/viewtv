@@ -107,3 +107,7 @@ Se a?adi? test_retirement_broker_authorized_stop_uncertain_lab_0055.py. Si el PO
 ### Recuperacion uncertain tras reinicio
 
 Se a?adi? test_retirement_broker_uncertain_restart_lab_0055.py usando la API durable real del journal de outcomes. Para START, tras cerrar y reabrir SQLite permanecen outcome uncertain e intent 0046 pendiente. Para STOP, tras reabrir permanece outcome uncertain y la custodia sigue registrada, sin POST adicional. Pruebas nuevas: 2 passed. Suite dirigida completa 0055: 120 passed.
+
+### Cierre de laboratorio 0055
+
+Regresion final ejecutada el 2026-12-21. Suite dirigida 0055: 120 passed. Suite backend completa: 2321 passed, 2 warnings en 84.76 s. Los warnings son deprecaciones de Starlette/FastAPI ya existentes y no fallos funcionales. Con esto se considera cerrado el bloque 0055 a nivel de laboratorio: transporte acotado, alcance real Docker-Windows por IPv4, autenticacion de cliente/sesion, anti-replay durable, wire unico, gateway autorizado, timeouts/cancelacion, recuperacion persistente y fences START/STOP. No equivale a despliegue: el servicio 0052 sigue sin START/STOP real y no se han modificado firewall, credenciales ni listeners persistentes.
