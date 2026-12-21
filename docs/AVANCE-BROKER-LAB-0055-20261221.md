@@ -95,3 +95,7 @@ Se a?adi? retirement_broker_authorized_dispatch_lab_0055.py. El adaptador solo a
 ### START autorizado mantiene fences y custodia
 
 Se a?adieron pruebas sobre retirement_broker_authorized_dispatch_lab_0055 para START. Un START autenticado contra un hash ya custodiado queda bloqueado sin POST. Un START permitido crea/usa el intent durable 0046, hace un unico POST ficticio y deja el intent confirmada; un segundo START del mismo hash con otro request_id queda bloqueado y no genera un segundo POST. Pruebas nuevas: 2 passed. Suite dirigida completa 0055: 116 passed.
+
+### START ambiguo no se reintenta
+
+Se a?adi? test_retirement_broker_authorized_start_uncertain_lab_0055.py. Si el POST ficticio de START devuelve 500, el outcome queda uncertain y el intent 0046 permanece pendiente. Un segundo START del mismo hash con otro request_id queda bloqueado y no genera un segundo POST. Prueba espec?fica: 1 passed. Suite dirigida completa 0055: 117 passed.
