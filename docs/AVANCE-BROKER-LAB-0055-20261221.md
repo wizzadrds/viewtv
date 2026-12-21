@@ -63,3 +63,7 @@ Se a?adi? retirement_broker_tcp_transport_lab_0055.py con framing de 4 bytes big
 ### Gateway TCP autenticado integrado
 
 Se a?adi? retirement_broker_tcp_gateway_lab_0055.py integrando, en este orden, framing TCP acotado, autenticacion de sesion durable y verificacion HMAC del frame 0055. Pruebas: comando START valido extremo a extremo, replay bloqueado antes de reutilizar el frame, firma de sesion invalida rechazada antes de decodificar el frame y HMAC de frame alterado rechazado despues de autenticar la sesion. Pruebas especificas: 4 passed. Suite dirigida completa 0055: 92 passed. No se abri? ningun listener real ni se modifico firewall, servicio 0052, qBittorrent o Jellyfin.
+
+### Alcance real Docker a Windows por host.docker.internal
+
+Prueba efimera real, sin regla nueva de firewall: un TcpListener de Windows de una sola conexion recibio desde un contenedor Linux Docker Desktop el token VIEWTV-0055-REACH y respondio VIEWTV-0055-ACK. El primer intento uso resolucion por defecto y fallo con IPv6 Network unreachable; el cliente de laboratorio se corrigio para resolver explicitamente AF_INET. Segundo intento: host.docker.internal resolvio a 192.168.65.254, el cliente recibio VIEWTV-0055-ACK y Windows registro WINDOWS_RECEIVED_OK. El listener se cerro al terminar. No se modifico firewall, servicio 0052, qBittorrent o Jellyfin. Implicacion: el transporte real Docker-Windows debe forzar IPv4 o implementar fallback controlado mientras IPv6 no sea alcanzable en este host.
