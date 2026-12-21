@@ -65,3 +65,7 @@ Se a?adi? retirement_qbit_backup_integrity_0056.py y scripts/viewtv_qbit_backup_
 ## Attestation final de readiness 0056
 
 Se a?adi? retirement_qbit_readiness_attestation_0056.py. La decisi?n final combina seis condiciones: preflight READY, live drift limpio, integridad de backup v?lida, comandos exactos, rollback preparado y transaction gate preparado. Con el estado validado actual se obtuvo READINESS_READY=True y una attestation SHA-256 reproducible guardada en docs/qbit-readiness-attestation-0056-20261221.json. Suite completa 0056: 67 passed. Este cierre certifica preparaci?n t?cnica, no autorizaci?n para mutar el firewall.
+
+## Cierre formal 0056
+
+Suite backend completa ejecutada tras todos los gates: 2388 passed, 2 warnings en 95.48 s. Los warnings son deprecaciones de Starlette/FastAPI ya observadas y no fallos funcionales. El ?rbol de trabajo conten?a un cambio local previo en frontend/app/release.json; se excluy? expresamente y no forma parte del cierre 0056. El bloque 0056 queda cerrado como t?cnicamente READY, sin haber aplicado cambios reales al firewall ni a qBittorrent.
