@@ -3,6 +3,13 @@ using System.IO;
 using System.Text;
 public static class ViewtvStreamConsole0055 {
     public static int Main() {
+        var task=System.Threading.Tasks.Task.Factory.StartNew<int>(VerifyInput);
+        if(!task.Wait(5000)) return 5;
+        int result=task.Result;
+        if(result==0) Console.WriteLine("DOCKER_WINDOWS_STREAM_PASS=2");
+        return result;
+    }
+    private static int VerifyInput() {
         var key=Encoding.ASCII.GetBytes(new string('k',32));
         for(int i=0;i<2;i++) {
             var lineBuffer=new StringBuilder(728);
@@ -25,7 +32,6 @@ public static class ViewtvStreamConsole0055 {
             }
         }
         if(Console.Read()!=-1) return 4;
-        Console.WriteLine("DOCKER_WINDOWS_STREAM_PASS=2");
         return 0;
     }
 }

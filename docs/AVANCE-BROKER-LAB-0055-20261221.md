@@ -31,3 +31,7 @@ Cinco casos ejecutados en Windows con vectores Docker sin red: HMAC alterado (ex
 ### Limite de entrada de consola
 
 Lectura incremental limitada a 728 caracteres Base64 por linea, sin ReadLine ilimitado. Compilacion nativa correcta y pruebas Docker-Windows: dos mensajes validos aceptados, 729 caracteres rechazados (exit 1), mensaje extra rechazado (exit 4), mensaje ausente rechazado (exit 1). Sigue pendiente el plazo de lectura y el transporte definitivo.
+
+### Plazo total del ejecutable de laboratorio
+
+Task<int> de lectura con espera maxima de 5000 ms; solo Main publica exito. Compilado con csc de Windows. Dos vectores validos aceptados. Entrada mantenida abierta tras el primer vector: exit 5, sin salida de exito, tiempo observado 5040 ms incluyendo arranque. El limite depende de la terminacion del proceso de consola; no cancela una lectura dentro de un servicio persistente. No es transporte de produccion.
