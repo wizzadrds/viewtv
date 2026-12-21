@@ -45,3 +45,7 @@ Se levant? un listener TCP ef?mero en Windows sobre 45959 y se conectaron viewtv
 ## Paquete de despliegue dry-run 0056
 
 Se a?adi? un generador/validador de comandos firewall exactos y el script scripts/viewtv_qbit_firewall_0056.ps1. El conjunto permitido queda fijado a tres reglas: TCP 8080 Private con RemoteAddress 127.0.0.1, TCP 26338 Private Any y UDP 26338 Private Any. Cualquier variante del conjunto exacto falla el validador. El script solo ejecuta dry-run; el switch Apply termina con error intencionado hasta autorizaci?n expl?cita. Dry-run real ejecutado en Windows: tres comandos esperados impresos, cero cambios aplicados. Suite 0056 ampliada: 29 passed.
+
+## Gate final previo a aplicaci?n real
+
+Se a?adi? retirement_qbit_final_gate_0056.py. El gate final exige simult?neamente preflight READY, conjunto exacto de comandos, rollback preparado, backup presente y ausencia de drift. Solo entonces emite un token determinista SHA-256 del estado validado. El script PowerShell sigue sin poder mutar: sin token rechaza Apply y con token tambi?n rechaza Apply de forma intencionada; la presencia de token no basta todav?a para modificar firewall. Pruebas del gate: 8 passed.

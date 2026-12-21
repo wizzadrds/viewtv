@@ -1,4 +1,7 @@
-param([switch]$Apply)
+param(
+    [switch]$Apply,
+    [string]$GateToken = ""
+)
 
 $rules = @(
     @{ Name='ViewTV qBit WebUI Loopback 8080'; Protocol='TCP'; Port=8080; Remote='127.0.0.1' },
@@ -14,4 +17,8 @@ if (-not $Apply) {
     exit 0
 }
 
-throw "Apply mode intentionally disabled in 0056 until explicit authorization"
+if ([string]::IsNullOrWhiteSpace($GateToken)) {
+    throw "Apply blocked: missing final gate token"
+}
+
+throw "Apply blocked: token presence alone is insufficient in 0056; real mutation remains disabled"
