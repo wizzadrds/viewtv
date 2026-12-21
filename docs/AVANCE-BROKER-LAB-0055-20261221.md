@@ -35,3 +35,7 @@ Lectura incremental limitada a 728 caracteres Base64 por linea, sin ReadLine ili
 ### Plazo total del ejecutable de laboratorio
 
 Task<int> de lectura con espera maxima de 5000 ms; solo Main publica exito. Compilado con csc de Windows. Dos vectores validos aceptados. Entrada mantenida abierta tras el primer vector: exit 5, sin salida de exito, tiempo observado 5040 ms incluyendo arranque. El limite depende de la terminacion del proceso de consola; no cancela una lectura dentro de un servicio persistente. No es transporte de produccion.
+
+### Prototipo de cierre del canal
+
+ViewtvCancelable0055 posee el Stream, verifica en una tarea y solicita Dispose al vencer el plazo. Compilado en Windows: dos vectores Docker validos y streams cerrados, una trama truncada rechazada. Pendiente probar lectura bloqueada real; Dispose puede bloquear o no cancelar segun el Stream, y la tarea puede sobrevivir al plazo. No habilitar en servicio permanente hasta resolver estas limitaciones.
