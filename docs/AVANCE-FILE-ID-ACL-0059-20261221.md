@@ -27,3 +27,7 @@ Se ejecut? scripts/viewtv_acl_change_0059.ps1 sin -Apply desde Windows. El prech
 ## Attestation de readiness 0059
 
 Se a?adi? retirement_acl_readiness_0059.py y docs/acl-readiness-attestation-0059-20261221.json. La decisi?n integrada exige identidad host v?lida, baseline ACL v?lido, diff m?nimo, backup verificado, dry-run validado y prohibici?n de ACL recursiva. Estado actual: ACL_READINESS_READY=True. Esto certifica preparaci?n t?cnica, no autoriza ni ejecuta el cambio real de ACL.
+
+## Cierre t?cnico 0059
+
+Suite backend completa ejecutada tras todos los gates: 2494 passed, 2 warnings en 104.71 s. Los warnings son deprecaciones de Starlette/FastAPI y no fallos funcionales. El ?rbol de trabajo conten?a un cambio local previo en frontend/app/release.json; se excluy? expresamente y no forma parte del cierre 0059. El bloque 0059 queda t?cnicamente READY, sin haber aplicado ACL reales.
