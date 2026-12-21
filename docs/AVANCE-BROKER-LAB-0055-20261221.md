@@ -39,3 +39,7 @@ Task<int> de lectura con espera maxima de 5000 ms; solo Main publica exito. Comp
 ### Prototipo de cierre del canal
 
 ViewtvCancelable0055 posee el Stream, verifica en una tarea y solicita Dispose al vencer el plazo. Compilado en Windows: dos vectores Docker validos y streams cerrados, una trama truncada rechazada. Pendiente probar lectura bloqueada real; Dispose puede bloquear o no cancelar segun el Stream, y la tarea puede sobrevivir al plazo. No habilitar en servicio permanente hasta resolver estas limitaciones.
+
+### Cancelacion de lectura bloqueada
+
+Se a?adieron dos pruebas nativas en Windows para ViewtvCancelable0055. Un Stream bloqueado controlado fue liberado por Dispose tras agotar 200 ms y termin? en 206 ms. Un NamedPipeServerStream real, conectado a un cliente que no enviaba datos, fue interrumpido al agotar 250 ms y termin? en 253 ms; el cliente ya no pudo escribir despues del cierre. Esto valida el mecanismo para pipes locales de Windows en el laboratorio. Sigue sin autorizar despliegue: falta integrar autenticacion/ACL del cliente Docker y demostrar recuperaci?n repetida en un proceso persistente.
