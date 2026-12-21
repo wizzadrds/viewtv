@@ -1,0 +1,11 @@
+{
+  "readiness": {
+    "host_identity_valid": true,
+    "acl_baseline_valid": true,
+    "target_diff_minimal": true,
+    "backup_verified": true,
+    "dryrun_validated": true,
+    "recursive_acl_forbidden": true
+  },
+  "attestation_sha256": "1931812b1c00d35721bd43da38b67eb1ff0e4876528eb4903fe604460867c659"
+}

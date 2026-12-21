@@ -23,3 +23,7 @@ Se captur? la ACL actual del directorio objetivo sin modificarla. Para evitar pu
 ## Dry-run real Windows
 
 Se ejecut? scripts/viewtv_acl_change_0059.ps1 sin -Apply desde Windows. El precheck valid? el File ID esperado y la presencia del backup local. El resultado fue DRYRUN ONLY - no ACL changes made. No se modificaron ACL, herencia ni propietario.
+
+## Attestation de readiness 0059
+
+Se a?adi? retirement_acl_readiness_0059.py y docs/acl-readiness-attestation-0059-20261221.json. La decisi?n integrada exige identidad host v?lida, baseline ACL v?lido, diff m?nimo, backup verificado, dry-run validado y prohibici?n de ACL recursiva. Estado actual: ACL_READINESS_READY=True. Esto certifica preparaci?n t?cnica, no autoriza ni ejecuta el cambio real de ACL.
