@@ -75,3 +75,7 @@ Se elimin? la dependencia de metadatos de autenticacion fuera del paquete. Se a?
 ### Limites exactos del wire
 
 Se a?adieron pruebas de borde para retirement_broker_wire_lab_0055.py: tama?os m?ximos de client_id y frame, timestamp/contador altos dentro del rango empaquetable, client_id vac?o, frame corto, frame excesivo y valores negativos. Las pruebas espec?ficas de wire quedan en 9 passed y la suite dirigida completa 0055 en 101 passed. No se modific? producci?n.
+
+### Anti-replay persistente entre reinicios de proceso
+
+Se a?adi? test_retirement_broker_session_restart_lab_0055.py usando una base SQLite en disco y procesos Python separados. El primer proceso acepta counter=1. Un segundo proceso, tras reabrir la misma base, rechaza counter=1 como replay. En una base nueva de prueba equivalente, un segundo proceso acepta counter=2 despues de que el primero aceptara counter=1. Resultado espec?fico: 2 passed. Suite dirigida completa 0055: 103 passed. Esto demuestra que el anti-replay no depende de memoria del proceso.
