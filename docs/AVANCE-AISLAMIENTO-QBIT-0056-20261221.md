@@ -1,0 +1,27 @@
+# AVANCE AISLAMIENTO QBIT 0056 ? 2026-12-21
+
+## Inventario read-only
+
+- qBittorrent escucha WebUI en TCP 8080 sobre todas las interfaces.
+- El puerto BitTorrent observado es 26338 y debe preservarse.
+- ViewTV API y worker consumen qBittorrent por http://host.docker.internal:8080.
+- Existen cuatro reglas inbound Allow asociadas a qbittorrent.exe, TCP/UDP y perfiles Public/Private, con LocalPort Any.
+- No se observ? una conexi?n establecida a 8080 en el instante consultado; esto no prueba exclusividad.
+
+## Gate 0056
+
+Se a?adi? worker/retirement_qbit_isolation_gate_0056.py. El gate falla cerrado si:
+- cambia el puerto WebUI esperado;
+- cambia el puerto BitTorrent 26338;
+- falta el consumidor ViewTV;
+- aparece una ruta ViewTV distinta de host.docker.internal:8080;
+- el WebUI sigue escuchando globalmente;
+- permanecen reglas inbound amplias de qBittorrent.
+
+El inventario actual queda BLOCKED por webui_not_restricted y broad_qbit_firewall_rules.
+
+Pruebas: 5 passed.
+
+## Estado
+
+No se modificaron firewall, listeners, credenciales ni qBittorrent. Este bloque solo define y prueba las condiciones m?nimas de un aislamiento seguro.
