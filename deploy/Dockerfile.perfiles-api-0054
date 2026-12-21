@@ -1,0 +1,7 @@
+# 0054: capa mínima sobre API REAL 0017 sin migraciones ni worker.
+# El código playback base está fijado por SHA; no introducir HLS 0032.
+FROM viewtv:cache-propia-api-0017
+COPY backend/app/almacenamiento.py /opt/viewtv/backend/app/almacenamiento.py
+COPY backend/app/jellyfin.py /opt/viewtv/backend/app/jellyfin.py
+COPY deploy/patch-playback-perfil-0054.py /tmp/patch-playback-perfil-0054.py
+RUN python /tmp/patch-playback-perfil-0054.py && rm /tmp/patch-playback-perfil-0054.py

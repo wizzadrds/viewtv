@@ -1,0 +1,7 @@
+# 0054: paquete Next.js independiente construido offline en WSL.
+# Construcción de runtime sin npm install ni red.
+FROM viewtv-frontend:cache-propia-0017
+COPY --chown=node:node .next/standalone/ /app/
+COPY --chown=node:node .next/static/ /app/.next/static/
+COPY --chown=node:node public/ /app/public/
+USER node
