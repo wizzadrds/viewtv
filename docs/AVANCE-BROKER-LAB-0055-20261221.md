@@ -27,3 +27,7 @@ RemoteSigned no permite ejecutar el PS1 sin firma desde la ruta UNC de WSL. Se i
 ### Pruebas negativas del receptor nativo
 
 Cinco casos ejecutados en Windows con vectores Docker sin red: HMAC alterado (exit 3), segundo mensaje ausente (exit 1), tercer mensaje adicional (exit 4), Base64 invalido (exit 2), trama truncada (exit 3). Los cinco rechazados. El lector de consola sigue siendo de laboratorio: ReadLine no impone limite previo de memoria ni plazo de lectura. No usar como listener de produccion.
+
+### Limite de entrada de consola
+
+Lectura incremental limitada a 728 caracteres Base64 por linea, sin ReadLine ilimitado. Compilacion nativa correcta y pruebas Docker-Windows: dos mensajes validos aceptados, 729 caracteres rechazados (exit 1), mensaje extra rechazado (exit 4), mensaje ausente rechazado (exit 1). Sigue pendiente el plazo de lectura y el transporte definitivo.
