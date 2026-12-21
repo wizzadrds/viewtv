@@ -59,3 +59,7 @@ Se a?adi? retirement_broker_session_auth_lab_0055.py para complementar el nonce 
 ### Transporte TCP acotado sin listener real
 
 Se a?adi? retirement_broker_tcp_transport_lab_0055.py con framing de 4 bytes big-endian, payload maximo de 1024 bytes, timeout maximo de 5 s, recv_exact acotado y restauracion del timeout previo. Pruebas sobre socketpair sin red externa: round-trip, rechazo de oversize antes de enviar, longitud declarada excesiva, cuerpo truncado, timeout sin datos, timeout con cabecera parcial y recuperacion en una conexion nueva tras una conexion invalida. Resultado especifico: 7 passed. Suite dirigida completa 0055: 88 passed. No se abri? ningun listener real ni se modifico firewall. La prueba host.docker.internal queda pendiente de autorizacion expresa para abrir un listener efimero en Windows.
+
+### Gateway TCP autenticado integrado
+
+Se a?adi? retirement_broker_tcp_gateway_lab_0055.py integrando, en este orden, framing TCP acotado, autenticacion de sesion durable y verificacion HMAC del frame 0055. Pruebas: comando START valido extremo a extremo, replay bloqueado antes de reutilizar el frame, firma de sesion invalida rechazada antes de decodificar el frame y HMAC de frame alterado rechazado despues de autenticar la sesion. Pruebas especificas: 4 passed. Suite dirigida completa 0055: 92 passed. No se abri? ningun listener real ni se modifico firewall, servicio 0052, qBittorrent o Jellyfin.
