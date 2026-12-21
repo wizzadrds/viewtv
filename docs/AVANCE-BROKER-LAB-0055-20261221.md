@@ -87,3 +87,7 @@ Se reforzo retirement_broker_session_auth_lab_0055.py para exigir PRAGMA synchro
 ### Frontera de autorizacion del gateway TCP
 
 El gateway TCP autenticado ya no entrega bytes crudos tras validar HMAC. Ahora parsea el envelope 0055 y devuelve un AuthorizedCommand inmutable con operation, target normalizado y request_id. Solo START/STOP con hash 40/64 hex y request_id de 32 hex pueden cruzar esta frontera. Pruebas nuevas: comando valido normalizado, operacion desconocida, campo extra y request_id invalido, todos despues de autenticar correctamente la sesion y el frame. Pruebas gateway/autorizacion: 8 passed. Suite dirigida completa 0055: 110 passed.
+
+### Dispatch autorizado sobre gateway de custodia existente
+
+Se a?adi? retirement_broker_authorized_dispatch_lab_0055.py. El adaptador solo acepta AuthorizedCommand y una clave interna de 32 bytes, reconstruye un envelope canonico y lo pasa por retirement_broker_gateway_lab_0055.submit; no ejecuta qBittorrent directamente. Pruebas: STOP autenticado sin custodia exacta queda bloqueado sin POST, STOP autenticado con custodia registrada usa el bridge existente y conserva extras/descarga ajena, rechazo de objeto no AuthorizedCommand y rechazo de clave interna invalida. Pruebas especificas: 4 passed. Suite dirigida completa 0055: 114 passed.
