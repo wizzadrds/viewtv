@@ -71,3 +71,7 @@ Prueba efimera real, sin regla nueva de firewall: un TcpListener de Windows de u
 ### Mensaje wire unico para transporte y autenticacion
 
 Se elimin? la dependencia de metadatos de autenticacion fuera del paquete. Se a?adi? retirement_broker_wire_lab_0055.py con version de protocolo, client_id ASCII acotado, issued_at, counter, firma de sesion de 32 bytes, longitud de frame y frame 0055, todo dentro de un unico mensaje binario. El gateway TCP 0055 ahora decodifica ese wire message y despues aplica autenticacion de sesion durable y HMAC del frame. Pruebas nuevas: round-trip wire, rechazo de byte sobrante, version incorrecta, client_id no ASCII y cuatro casos de gateway extremo a extremo incluyendo replay y firmas alteradas. Resultado conjunto nuevo: 8 passed. Suite dirigida completa 0055: 96 passed. Sigue sin desplegarse en servicio 0052 ni usar credenciales reales.
+
+### Limites exactos del wire
+
+Se a?adieron pruebas de borde para retirement_broker_wire_lab_0055.py: tama?os m?ximos de client_id y frame, timestamp/contador altos dentro del rango empaquetable, client_id vac?o, frame corto, frame excesivo y valores negativos. Las pruebas espec?ficas de wire quedan en 9 passed y la suite dirigida completa 0055 en 101 passed. No se modific? producci?n.
