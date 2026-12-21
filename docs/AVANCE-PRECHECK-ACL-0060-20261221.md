@@ -15,3 +15,7 @@ Cualquier drift bloquea el cambio. Este bloque no modifica ACL.
 ## Ejecuci?n read-only real
 
 Precheck ejecutado en Windows contra C:\VIEWTV\media\descargas_temporales. Resultado: FILE_ID_OK=True, BACKUP_HASH_OK=True, ADMIN_FULL=True, SYSTEM_FULL=True, USERS_RX=True, AUTH_USERS_MODIFY=True e INHERITED_PRESENT=True. No se modificaron ACL.
+\n## Runbook transaccional\n\nSe a?adi? un gate transaccional para el futuro Apply. Antes de aplicar exige precheck limpio, autorizaci?n expl?cita, ventana de cambio abierta y rollback verificado. Despu?s del cambio exige conservar el mismo File ID, Administradores/SYSTEM con FullControl, Usuarios con ReadAndExecute y ausencia del Modify amplio de Usuarios autentificados. Cualquier fallo posterior obliga a rollback. El script permanece en dry-run y el Apply real sigue intencionadamente deshabilitado.\n
+## Dry-run transaccional real
+
+Se ejecut? scripts/viewtv_acl_transaction_0060.ps1 sin -Apply desde Windows. El precheck valid? el target y el backup y el runbook describi? los postchecks y rollback obligatorio. Resultado final: DRYRUN ONLY - no ACL changes made.
