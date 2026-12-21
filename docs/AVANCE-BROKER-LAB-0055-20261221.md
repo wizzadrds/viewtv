@@ -103,3 +103,7 @@ Se a?adi? test_retirement_broker_authorized_start_uncertain_lab_0055.py. Si el P
 ### STOP ambiguo no se reintenta
 
 Se a?adi? test_retirement_broker_authorized_stop_uncertain_lab_0055.py. Si el POST ficticio de STOP falla, el outcome queda uncertain. Un segundo STOP del mismo hash con otro request_id queda bloqueado y no genera un segundo POST. Prueba espec?fica: 1 passed. Suite dirigida completa 0055: 118 passed.
+
+### Recuperacion uncertain tras reinicio
+
+Se a?adi? test_retirement_broker_uncertain_restart_lab_0055.py usando la API durable real del journal de outcomes. Para START, tras cerrar y reabrir SQLite permanecen outcome uncertain e intent 0046 pendiente. Para STOP, tras reabrir permanece outcome uncertain y la custodia sigue registrada, sin POST adicional. Pruebas nuevas: 2 passed. Suite dirigida completa 0055: 120 passed.
