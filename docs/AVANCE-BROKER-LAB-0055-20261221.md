@@ -23,3 +23,7 @@ Integraci?n experimental por stdout/base64 Docker a Windows: scripts de vectores
 ### Prueba nativa Docker-Windows
 
 RemoteSigned no permite ejecutar el PS1 sin firma desde la ruta UNC de WSL. Se incorpora scripts/viewtv_broker_stream_console_0055.cs, compilado con csc.exe de .NET Framework en Windows. Docker sin red genero dos vectores START/STOP de laboratorio y el receptor nativo devolvio DOCKER_WINDOWS_STREAM_PASS=2, EXIT=0. Clave sintetica, transporte stdout/base64, sin cambios de politica, firewall, servicios ni torrents. El ejecutable temporal no se versiona. No demuestra custodia real ni transporte de produccion.
+
+### Pruebas negativas del receptor nativo
+
+Cinco casos ejecutados en Windows con vectores Docker sin red: HMAC alterado (exit 3), segundo mensaje ausente (exit 1), tercer mensaje adicional (exit 4), Base64 invalido (exit 2), trama truncada (exit 3). Los cinco rechazados. El lector de consola sigue siendo de laboratorio: ReadLine no impone limite previo de memoria ni plazo de lectura. No usar como listener de produccion.
