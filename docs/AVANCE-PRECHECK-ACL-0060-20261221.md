@@ -23,3 +23,7 @@ Se ejecut? scripts/viewtv_acl_transaction_0060.ps1 sin -Apply desde Windows. El 
 ## Attestation de readiness 0060
 
 Tras el reinicio del host se repiti? el precheck real y sigui? limpio: File ID, hash del backup y baseline ACL sin drift. Se a?adi? retirement_acl_readiness_0060.py y docs/acl-readiness-attestation-0060-20261222.json. Estado actual: ACL_READINESS_0060_READY=True. El Apply real contin?a intencionadamente deshabilitado.
+
+## Cierre t?cnico 0060
+
+Suite backend completa ejecutada con el host recuperado tras el reinicio: 2520 passed, 2 warnings en 84.62 s. Los warnings son deprecaciones de Starlette/FastAPI y no fallos funcionales. El cambio local previo en frontend/app/release.json se excluy? expresamente. El bloque 0060 queda t?cnicamente READY y cerrado, con Apply de ACL todav?a deshabilitado.
