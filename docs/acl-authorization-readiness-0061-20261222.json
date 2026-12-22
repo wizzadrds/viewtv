@@ -1,0 +1,12 @@
+{
+  "readiness": {
+    "explicit_phrase_gate_valid": true,
+    "generic_continue_blocked": true,
+    "readiness_0060_required": true,
+    "live_precheck_required": true,
+    "change_window_required": true,
+    "rollback_required": true,
+    "apply_still_disabled": true
+  },
+  "attestation_sha256": "d3469f6251f1ac4d19be9e447b0388284cf7cec947b4d575aee83aae27d477e6"
+}
