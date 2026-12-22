@@ -1,0 +1,11 @@
+{
+  "readiness": {
+    "live_precheck_clean": true,
+    "transaction_gate_valid": true,
+    "dryrun_validated": true,
+    "rollback_verified": true,
+    "postchecks_defined": true,
+    "apply_still_disabled": true
+  },
+  "attestation_sha256": "a57d288c39c36d04055c0f1f721d8458b3fa8ebd6c99fffb7dd4a9137132a3b1"
+}

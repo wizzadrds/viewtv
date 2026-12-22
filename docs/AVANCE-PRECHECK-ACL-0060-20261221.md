@@ -19,3 +19,7 @@ Precheck ejecutado en Windows contra C:\VIEWTV\media\descargas_temporales. Resul
 ## Dry-run transaccional real
 
 Se ejecut? scripts/viewtv_acl_transaction_0060.ps1 sin -Apply desde Windows. El precheck valid? el target y el backup y el runbook describi? los postchecks y rollback obligatorio. Resultado final: DRYRUN ONLY - no ACL changes made.
+
+## Attestation de readiness 0060
+
+Tras el reinicio del host se repiti? el precheck real y sigui? limpio: File ID, hash del backup y baseline ACL sin drift. Se a?adi? retirement_acl_readiness_0060.py y docs/acl-readiness-attestation-0060-20261222.json. Estado actual: ACL_READINESS_0060_READY=True. El Apply real contin?a intencionadamente deshabilitado.
